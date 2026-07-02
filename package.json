@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "displayName": "Monoprice Amp",
+  "name": "homebridge-monoprice-amp",
+  "version": "1.0.0",
+  "description": "Control Monoprice Amp Zones",
+  "engines": {
+    "node": "~18.12",
+    "homebridge": "~1.6"
+  },
+  "main": "index.js",
+  "files": [
+    "config.schema.json",
+    "index.js"
+  ],
+  "keywords": [
+    "homebridge-plugin"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "pluginAlias": "MonopriceAmp",
+  "pluginType": "accessory",
+  "singular": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "required": true
+      },
+      "url": {
+        "title": "URL",
+        "type": "string",
+        "required": true
+      },
+      "zones": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "title": "Zone",
+              "type": "number"
+            },
+            "offset": {
+              "title": "Max Volume (%)",
+              "type": "number",
+              "default": 100,
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [ "zone" ]
+        }
+      }
+    }
+  }
+}
