@@ -1,4 +1,4 @@
-.PHONY: package test
+.PHONY: package test deploy
 
 node_image = node:20-alpine
 
@@ -12,3 +12,10 @@ package: target/homebridge-monoprice-amp-1.0.0.tgz
 test:
 	docker run -it --rm -v $$PWD:/opt/src -w /opt/src $(node_image) node --test
 
+DEPLOY_HOST=pi-homebridge.local
+HB_STORAGE=/var/lib/homebridge
+HB_BIN=/opt/homebridge/bin
+deploy: target/homebridge-monoprice-amp-1.0.0.tgz
+	@echo "Deploying to $(DEPLOY_HOST)"
+	scp $< $(DEPLOY_HOST):/tmp/homebridge-monoprice-amp-latest.tgz
+	ssh $(DEPLOY_HOST) "sudo -u homebridge env PATH=$(HB_BIN):/usr/bin:/bin npm install --prefix $(HB_STORAGE) /tmp/homebridge-monoprice-amp-latest.tgz && sudo systemctl restart homebridge"
