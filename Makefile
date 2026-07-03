@@ -1,6 +1,6 @@
 .PHONY: package test deploy
 
-node_image = node:20-alpine
+node_image = node:22-alpine
 
 src_files = $(shell find . -iname "*.js")
 target/homebridge-monoprice-amp-1.0.0.tgz: package.json config.schema.json $(src_files)
